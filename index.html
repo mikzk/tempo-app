@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; worker-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f9fa"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tempo"><meta name="robots" content="noindex"><title>Tempo｜英単語トレーニング</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZD0iTTIgMTVRMCAxNCA0IDEyTDM3IDJRMzkgMiAzOCA1TDI4IDM3UTI3IDM5IDI1IDM3TDE1IDI2IDMyIDggMTEgMjNaIiBmaWxsPSIjMDA5OTdlIi8+PHBhdGggZD0iTTEyIDI1djEwbDYtNloiIGZpbGw9IiMxMzY0NTgiLz48L3N2Zz4K"><style>
+*{box-sizing:border-box}
+:root{--ink:#1d3044;--sub:#627184;--green:#008b73;--mint:#e7f8f2;--line:#dce4e9;--pale:#f5f8fa;color:var(--ink);background:var(--pale);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-synthesis:weight}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{color:inherit;font:inherit}
+button,.file{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;padding:0;font-weight:650;cursor:pointer;touch-action:manipulation;transition:background .15s,border .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid #649be8;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button svg{flex:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.6rem,3vw,2.12rem);font-weight:800;letter-spacing:.015em;line-height:1.35}
+h2{font-size:1.19rem;display:flex;align-items:center;gap:11px;letter-spacing:.025em;line-height:1.5}
+h2 svg,.green{color:var(--green)}
+h3{font-size:.94rem;margin:23px 0 11px;font-weight:700}
+small{font-size:.84rem;color:var(--sub);font-weight:500}
+p{font-size:.94rem;line-height:1.8;color:var(--sub);margin:14px 0}
+header{background:white;border-bottom:1px solid #e6ebee}
+.top,main{width:min(1040px,92%);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;height:74px;position:relative}
+.brand{font:800 1.82rem Arial,sans-serif;letter-spacing:-1.25px;gap:7px}
+nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px;height:100%;white-space:nowrap}
+nav button{position:relative;color:var(--sub);padding:0 8px;font-size:.95rem}
+nav .current{color:var(--green)}
+.current:after{content:'';position:absolute;background:#00a386;width:100%;bottom:0;height:3px;border-radius:5px 5px 0 0}
+.icon{width:41px;height:41px;border-radius:50%;color:#637386;flex-shrink:0}
+main{margin:32px auto 48px}
+.hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:15px;background:#dbf6ef url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDQwIiBoZWlnaHQ9IjE4MiIgdmlld0JveD0iMCAwIDEwNDAgMTgyIiBmaWxsPSJub25lIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjkiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iI2RjZjZmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E3ZTFmMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZm9nIiB4MT0iLjUyIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2RkZjZmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RjZjdmMiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJ3aW5nIiB4Mj0iMSIgeTI9Ii41Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmJmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9InRyZWUiIGZpbGw9IiMyMDhkNzkiPjxwYXRoIGQ9Ik0wIDBsLTcgMTZoM2wtNyAxNGg5djZoNHYtNmg5TDQgMTZoM1oiLz48L2c+CjxwYXRoIGlkPSJzdGFyIiBkPSJNMCAtOVExIC0xIDcgMFExIDEgMCA5US0xIDEgLTcgMFEtMSAtMSAwIC05IiBmaWxsPSIjZmZmIi8+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDEwNDB2MTgySDB6Ii8+CjxjaXJjbGUgY3g9IjkzMCIgY3k9IjU5IiByPSIzNCIgZmlsbD0iI2ZmZGE4MyIvPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjU5IiByPSI0MCIgc3Ryb2tlPSIjZmZmOGQ4IiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii42Ii8+CjxnIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODYiPgo8cGF0aCBkPSJNNDExIDk5cTctMTIgMjktMTFjNS0yNSAzNS0zMSA1MC0xMiAyMC0zNiA3MC0yMiA3MiA5IDIxLTMgMzQgNCA0MCAxNFoiLz4KPHBhdGggZD0iTTg3MiA4MXE1LTEwIDIzLTExIDgtMjMgMzctMTRjNy0yOSA1NC0zOCA2OS02cTE5LTkgMzktMXYzNHoiLz4KPHBhdGggZD0iTTU3NCA0MHE0LTcgMTctOGM4LTE3IDI5LTE4IDM4LTNxMTYtNCAyMyAxMVoiLz4KPC9nPgo8cGF0aCBmaWxsPSIjOWRkOWRhIiBkPSJNMjUwIDE3MGwxNTgtNTggMzYgMTEgMTE1LTM1IDEyMyA2NCAxNjktNjEgMTg5IDM5djUySDI1MFoiLz4KPHBhdGggZmlsbD0iIzc3YmVjOSIgZD0iTTQ4MiAxODJMNjM4IDc3cTUtNCAxMSAwbDQzIDMyIDMxLTE2IDc2IDQyIDEwOS00MiAxMzIgNDd2NDJaIi8+CjxwYXRoIGZpbGw9IiNlOGZjZmIiIGQ9Ik02MDIgMTAxbDM2LTI0cTUtNCAxMSAwbDM4IDI4LTI3LTctNCA2LTE0LTEwLTE0IDgtNC01WiIvPgo8cGF0aCBmaWxsPSIjNjhiN2MwIiBkPSJNNzYzIDE4Mkw4ODQgNzBxNi02IDExLTFsNDggNDQgMzktMjUgNTggMzV2NTlaIi8+CjxwYXRoIGZpbGw9IiM0YjllYWUiIG9wYWNpdHk9Ii42NCIgZD0iTTg5MSA2N2w1MiA0NiAzOS0yNSA1OCAzNXY0MGwtMTM0LTIyLTM4LTEzWiIvPgo8cGF0aCBmaWxsPSIjZjRmZmZmIiBkPSJNODQ4IDEwM2wzNi0zM3E2LTYgMTEtMWwzMiAyOS0yNS03LTggOS04LTExLTE0IDEyLTQtNloiLz4KPHBhdGggZmlsbD0iIzc0YzdhZSIgZD0iTTMxNiAxNTBxMTA0LTQyIDIwMi0zNWMxMjAgOCAxMzEgNDUgMjgzIDUycTEzOS0xOSAyMzktNjV2ODBIMzE2WiIvPgo8cGF0aCBmaWxsPSIjNTNiNDk3IiBkPSJNNzE1IDE4MnE4OC02NiAxODctNTcgNzQgMSAxMzggMTd2NDBaIi8+CjxwYXRoIGZpbGw9IiMzNmEzOGMiIGQ9Ik00MjUgMTgycTcxLTM0IDEzNy0zNWM5NyAwIDE1MCAzNSAyMzQgMzVaIi8+CjxwYXRoIGZpbGw9IiMxOTg4NzUiIGQ9Ik04NTIgMTgycTY0LTIwIDExOC0zMyAzMC03IDcwLTh2NDFaIi8+Cjx1c2UgaHJlZj0iI3RyZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMDcgOTkpIHNjYWxlKDEuNjUpIi8+PHVzZSBocmVmPSIjdHJlZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg1IDExOSkiLz48dXNlIGhyZWY9IiN0cmVlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDMxIDExMykgc2NhbGUoMS4zNSkiLz48dXNlIGhyZWY9IiN0cmVlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NjMgMTMyKSBzY2FsZSguNjYpIi8+PHVzZSBocmVmPSIjdHJlZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTgwIDEzMikgc2NhbGUoLjYyKSIvPjx1c2UgaHJlZj0iI3RyZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5NCAxMjUpIHNjYWxlKC44OSkiLz4KPHBhdGggZmlsbD0idXJsKCNmb2cpIiBkPSJNMCAwaDYyMHYxODJIMHoiLz4KPHBhdGggZD0iTTQwOCAxNDdDNTA4IDIwNSA3MTAgODkgNjE3IDY0Yy04My0yMS0xNyAxNjEgMTQ0IDIyIiBzdHJva2U9IiMxMThiODMiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtZGFzaGFycmF5PSI2IDgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MDYgMzkpIHJvdGF0ZSgtNyA3MiA0MCkiPgo8cGF0aCBkPSJNMiAyNkwxNTEgMCA1MiA1MVoiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTUyIDUxTDE1MSAwIDY3IDg4WiIgZmlsbD0iIzVjYWJiZiIvPgo8cGF0aCBkPSJNNjcgODhMNzMgNTcgMTUxIDBaIiBmaWxsPSIjMjI4OTljIi8+CjxwYXRoIGQ9Ik03MyA1N0wxNTEgMCAxMTYgODRaIiBmaWxsPSJ1cmwoI3dpbmcpIi8+CjxwYXRoIGQ9Ik0yIDI2TDUyIDUxbDIgOEwxIDMwek03MyA1N2w0MyAyNyAyLTUtMzktMjV6IiBmaWxsPSIjZDNmMWY5Ii8+CjwvZz4KPHVzZSBocmVmPSIjc3RhciIgeD0iNjc5IiB5PSI0NSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9Ijg2MyIgeT0iMzMiLz48dXNlIGhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OTcgNjYpIHNjYWxlKC41NSkiLz48dXNlIGhyZWY9IiNzdGFyIiB4PSI1MDYiIHk9IjUxIi8+PHVzZSBocmVmPSIjc3RhciIgeD0iODMzIiB5PSIxMjEiLz4KPC9zdmc+Cg==) center/cover no-repeat;height:clamp(147px,16vw,182px);border-radius:22px;padding:0 4%;overflow:hidden}
+.picker{border-radius:100px;background:#ffffffd9;padding:8px 14px;font-size:.9rem;max-width:70%;gap:9px}
+.picker span,.books span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.picker b,.books b{color:var(--sub);font-size:.84rem;white-space:nowrap;font-weight:500}
+.picker svg:first-child{color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:24px;margin-top:24px}
+.card{background:white;border-radius:20px;padding:26px 29px;border:1px solid #e4eaef;box-shadow:0 3px 8px #213e5510,0 1px 2px #21473504}
+.setup{display:flex;flex-direction:column;padding:28px 32px 32px}
+.ranges,.counts,.cols{display:grid;gap:11px;grid-template-columns:1fr 1fr}
+.ranges button,.counts button,.outline,.books button,.file,.filters button,.choice{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:51px;font-weight:600}
+.ranges button{position:relative;font-size:1rem;letter-spacing:.02em}
+.ranges .all{grid-column:1/-1;min-height:54px}
+.ranges i{width:20px;height:20px;border:1.5px solid var(--line);color:transparent;border-radius:50%;position:absolute;right:16px;display:grid;place-items:center}
+.ranges .on i{background:#009b7d;border-color:#009b7d;color:white}
+button.on{background:var(--mint);border-color:#009d80;color:#00846b;box-shadow:inset 0 0 0 .5px #009d80}
+.counts{grid-template-columns:repeat(5,1fr);gap:10px}
+.counts button{min-height:48px;font-size:.97rem}
+.primary{background:#00987d;color:white;border-radius:12px;min-height:46px;padding:10px 22px;font-size:1rem;box-shadow:0 3px 0 #047b68;font-weight:700}
+.primary:disabled,.outline:disabled{opacity:.45}
+.start{display:flex;font-size:1.12rem;width:100%;min-height:56px;margin-top:26px;letter-spacing:.04em}
+.setup .start{margin-top:auto}
+.setup .counts{margin-bottom:26px}
+.setup small{margin:-13px 0 15px}
+aside{display:grid;gap:20px;align-content:start}
+.summary{display:flex;align-items:center;gap:9%;margin:20px 0 0}
+.ring{width:110px;aspect-ratio:1;background:conic-gradient(#00a98a var(--p),#e5f0ef 0);display:grid;place-items:center;border-radius:50%;position:relative}
+.ring:before{content:'';position:absolute;inset:9px;border-radius:50%;background:white}
+.ring div{z-index:1;display:grid;text-align:center}
+.ring strong{font:bold 1.9rem Arial;letter-spacing:-1px}
+.ring small{font-size:.8rem}
+.metrics{flex:1;color:var(--sub);font-size:.9rem}
+.metrics>div{display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:5px}
+.metrics>div+div{border-top:1px solid #edf1f4}
+.metrics b{font:bold 1.23rem Arial;color:var(--ink)}
+.metrics small{font-weight:600}
+.review{padding-bottom:21px}
+.reviewbtn{display:flex;justify-content:flex-start;width:100%;font-size:.97rem;padding:11px 0;gap:12px}
+.review h2{margin-bottom:11px}
+.reviewbtn+.reviewbtn{border-top:1px solid #edf1f4;padding-bottom:4px}
+.reviewbtn span{display:grid;place-items:center;color:#e56955;background:#fff0ec;width:35px;height:35px;border-radius:11px}
+.reviewbtn.star span,.marked{color:#efa51b;background:#fff6dd}
+.reviewbtn b{margin-left:auto;font-size:.94rem;color:#536277}
+.resume,.rowhead,.pages,.boxhead,.quiztop,.qinfo,#feedback,.history{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.resume,.wide{margin-top:24px}
+.resume small{display:block;margin-top:4px}
+dialog{padding:26px;border:none;border-radius:22px;width:min(460px,94%);color:var(--ink);box-shadow:0 18px 80px #18384935;max-height:90dvh}
+dialog::backdrop{background:#112a3a66}
+.boxhead{margin-bottom:15px}
+dialog .counts{grid-template-columns:repeat(4,1fr);gap:7px}
+dialog .counts button{font-size:.9rem}
+dialog .start{font-size:1rem;min-height:49px}
+.books button,.file{margin:10px 0;width:100%;font-size:.95rem;padding:10px 15px}
+.books button{justify-content:flex-start}
+.books b{margin-left:auto}
+.file{position:relative;overflow:hidden;margin:16px 0}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+input,textarea,select,.search{width:100%;min-width:0;padding:12px;background:#f8fafb;border:1px solid var(--line);border-radius:11px;font-weight:400}
+textarea{min-height:145px;resize:vertical;margin-top:7px}
+label{display:grid;gap:6px;font-weight:600;min-width:0}
+.cols{margin-top:12px}
+#sample>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:.9rem}
+.error,.red{color:#c54837}
+#toast:not(:empty){position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:13px 18px;background:#1e3347;color:white;border-radius:13px;width:max-content;max-width:92%;font-size:.9rem;box-shadow:0 5px 20px #18384926}
+.wide h2{margin-bottom:15px}
+.search{display:flex;gap:8px;align-items:center;color:var(--sub);max-width:470px}
+.search input{padding:0;border:none;color:var(--ink)}
+.outline{min-height:44px;padding:0 15px;color:var(--green);white-space:nowrap;font-size:.94rem}
+.filters{display:flex;gap:9px;margin:18px 0 16px}
+.filters button{padding:6px 15px;min-height:40px;font-size:.93rem}
+.wordrow{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1.35fr) auto;align-items:center;gap:12px;padding:10px 0;overflow-wrap:anywhere;border-bottom:1px solid #e8edf0}
+.wordrow b{font-size:1.13rem}
+.pages{margin:20px auto 0;max-width:370px}
+.chart{display:flex;justify-content:space-around;align-items:end;text-align:center;margin-top:25px}
+.chart i{display:block;background:#28bb9b;border-radius:6px 6px 2px 2px;width:clamp(14px,3vw,38px);margin:7px auto}
+.totals{margin-top:15px}.totals b{font-size:1.05rem}
+.history{display:grid;grid-template-columns:1fr 2fr 1fr auto;padding:14px 0;border-top:1px solid var(--line)}
+.learning header{display:none}
+.quiz{max-width:650px;margin:0 auto}
+.quiztop{margin-bottom:22px}
+.quiztop b{font-size:.95rem}
+.pause{color:var(--sub);font-size:.94rem;gap:3px}
+.qinfo b{font-size:1.25rem}
+.qinfo span{display:flex;align-items:center;gap:4px;color:var(--green);font-weight:bold;font-size:.94rem}
+.track{height:8px;background:#dde8e9;border-radius:9px;overflow:hidden;margin:8px auto 20px}
+.track div{height:100%;background:#00ac90;transition:width .18s}
+.word{min-height:clamp(155px,24dvh,228px);display:grid;place-items:center;position:relative;text-align:center;padding:48px 18px 38px;background:#fff}
+.word h1{font:bold clamp(2.15rem,6vw,3.3rem)/1.1 Arial;letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere}
+.word .long{font-size:1.85rem}
+.word small,.word button{position:absolute}
+.word small{left:20px;top:19px;font-weight:600}
+.word button{right:12px;top:10px}
+.choices{display:grid;gap:11px;margin-top:19px}
+.choice{padding:13px 18px;min-height:65px;justify-content:flex-start;gap:17px;text-align:left;font-size:1.1rem;overflow-wrap:anywhere}
+.choice>span{display:grid;place-items:center;border-radius:9px;width:32px;height:32px;color:#627184;background:#f0f4f6;font:600 1rem Arial;flex:none}
+.choice i{display:flex;min-width:21px;margin-left:auto}
+.choice.right{background:#e2faf0;color:#04755d;border-color:#00ac82}
+.choice.wrong{background:#ffefed;color:#c54837;border-color:#ef8d7f}
+.right>span{background:#009d7d;color:white}.wrong>span{background:#db6051;color:white}
+#feedback{margin-top:13px;min-height:52px}
+#feedback strong:only-child{margin:auto}
+#feedback .primary{flex:1;max-width:70%}
+.sub{display:flex;color:var(--sub);padding:14px;width:100%;font-size:.96rem}
+.results{text-align:center;margin-bottom:20px}
+.results>svg,.results>strong{color:var(--green)}
+.results h1{font-size:1.6rem}
+.results>strong{font:800 3.1rem Arial}
+.results .sub{margin-top:10px}
+@media(hover:hover){button:not(:disabled):hover{color:var(--green)}.primary:not(:disabled):hover{color:white;background:#00876f}.choice:not(:disabled):hover,.ranges button:hover,.counts button:hover,.outline:hover,.file:hover{background:#effbf7;border-color:#40b39d}.picker:hover{background:white}.icon:hover{background:#eef6f6}}
+@media(max-width:900px){.layout{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(275px,1fr)}.card{padding:22px}.ranges i{right:9px}.ring{width:98px}.ranges button{font-size:.92rem}.hero{background-size:auto 100%;background-position:right center}.counts{gap:6px}nav{gap:15px}}
+@media(max-width:740px){
+ .top,main{width:92%}.top{height:61px}.brand{font-size:1.55rem}.brand img{width:28px}
+ nav{position:fixed;inset:auto 0 0;transform:none;width:100%;height:calc(64px + env(safe-area-inset-bottom));background:white;z-index:3;border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+ nav button{flex:1;flex-direction:column;gap:3px;font-size:.77rem;padding:0}
+ .current:after{bottom:auto;top:0;width:45%}
+ main{margin:17px auto 90px}.layout{grid-template-columns:1fr;gap:16px;margin-top:16px}
+ .hero{height:128px;border-radius:17px;gap:13px;position:relative;isolation:isolate;background-position:71% center;background-size:auto 100%}
+ .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#dcf6ef 5%,#dcf6efec 31%,#dcf6ef00 75%)}
+ .hero h1{font-size:clamp(1.24rem,5.2vw,1.63rem)}
+ .picker{padding:7px 10px;font-size:.8rem;gap:6px;max-width:82%}.picker b{font-size:.77rem}
+ .card{border-radius:17px;padding:20px}.setup{padding-bottom:23px}
+ h2{font-size:1.08rem;gap:9px}h3{margin:17px 0 9px;font-size:.91rem}
+ .ranges{gap:8px}.ranges .all{min-height:48px}
+ .ranges button{min-height:46px;font-size:.9rem}.ranges button:not(.all){padding-right:15px}
+ .ranges i{width:17px;height:17px;right:8px}
+ .counts button{font-size:.89rem;min-height:44px;border-radius:10px}
+ .setup .counts{margin-bottom:21px}.start{min-height:51px;font-size:1.04rem}
+ aside{gap:16px}.summary{margin-top:14px}.ring{width:92px}.ring strong{font-size:1.65rem}
+ .resume,.wide{margin-top:16px}.resume{font-size:.89rem;padding:14px;flex-wrap:wrap}.resume .primary{font-size:.88rem;padding:8px 12px}
+ .history{grid-template-columns:1fr 1.45fr 1fr auto;gap:6px;font-size:.81rem}.history small{font-size:.76rem}
+ .outline{font-size:.85rem;padding:0 10px}.search{padding:10px;gap:4px}.filters{gap:6px}.filters button{font-size:.81rem;padding:4px 9px}
+ .wordrow{grid-template-columns:28px minmax(0,1fr) minmax(0,1.23fr) auto;gap:8px;font-size:.9rem}.wordrow b{font-size:1rem}
+ .wordrow button{width:34px}
+ .learning main{margin:9px auto 12px}.quiztop{margin-bottom:9px}.track{margin:6px auto 14px;height:7px}
+ .word{padding:43px 14px 32px;min-height:clamp(125px,23dvh,195px)}.word h1{font-size:clamp(1.95rem,8.2vw,2.6rem)}.word .long{font-size:1.48rem}
+ .choices{gap:9px;margin-top:14px}.choice{min-height:clamp(53px,8.5dvh,70px);font-size:1.01rem;padding:10px 13px;gap:12px}
+ #feedback{margin-top:9px}dialog{padding:21px}
+}
+@media(max-width:520px){.hero{background-position:calc(100% + 110px) center;background-size:auto 105px;background-color:#a8e3ef;background-repeat:no-repeat;background-position-y:bottom}.hero:before{background:linear-gradient(90deg,#dcf6ef 0%,#dcf6eff5 34%,#dcf6ef00 75%),linear-gradient(#a8e3ef 0 16%,transparent 32%)}.hero{height:114px}}
+@media(max-width:380px){.card{padding:16px}.setup{padding-bottom:19px}.ranges button:not(.all){font-size:.82rem}.counts button{font-size:.82rem}.word{padding-top:50px}.hero h1{font-size:1.14rem}.picker{max-width:86%}.hero{background-position-x:calc(100% + 113px)}}
+@media(max-height:670px){.word{min-height:108px;padding:40px 8px 22px}.choice{min-height:49px;padding:7px 11px}.choices{gap:7px}.quiztop{margin-bottom:0}}
+@media(min-width:741px){aside{grid-template-rows:1fr auto}aside .card:first-child{display:flex;flex-direction:column}.summary{flex:1}}
+@media(max-width:740px){.hero{background-position-x:calc(100% + 60px)}}
+@media(max-width:520px){.hero{background-position-x:calc(100% + 80px)}}
+@media(max-width:380px){.hero{background-position-x:calc(100% + 91px)}}
+
+.definition{min-width:0;line-height:1.45}
+.sense{display:block}
+.sense+.sense{margin-top:3px}
+.sense em{display:inline-block;font-style:normal;font-weight:600;font-size:.79rem;vertical-align:.08em;margin-right:7px;padding:1px 4px;border-radius:5px;background:#75879615;color:#52647a}
+.choice .sense{font-size:1rem}
+@media(max-width:740px){
+ .choice:has(.sense){gap:9px;padding:10px 11px}
+ .choice .sense{font-size:.96rem}
+ .choice:has(.sense) i:empty{min-width:0}
+ .ranges button:not(.all){font-size:clamp(.78rem,3.65vw,.92rem)}
+}
+
+
+.trio{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)!important}
+.word .say{right:54px;color:var(--green)}
+.word .face{display:grid;justify-items:center;gap:12px;max-width:100%}
+.word .bigsay{position:static;width:92px;height:92px;border-radius:50%;background:var(--mint);color:var(--green);border:1.5px solid #40b39d}
+.word .hint{font-size:.9rem;color:var(--sub);margin:0}
+.word .jaq{font-size:1.28rem;font-weight:700;line-height:1.5}
+.word .ans{font-size:.96rem;font-weight:600}
+.phrase{margin:0;padding-top:11px;border-top:1px solid var(--line);color:var(--ink);line-height:1.5;font-size:1rem}
+.phrase b{display:block}.phrase span{display:block;color:var(--sub);font-size:.88rem}
+.acts{display:flex}.acts .say{color:var(--green)}
+.rowph{grid-column:2/-1;font-size:.85rem;color:var(--sub);line-height:1.5;margin-top:-4px}.rowph b{display:block;font-size:.92rem!important;color:var(--ink);font-weight:500}
+.setup .trio{margin-bottom:0}.packcard{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;flex-wrap:wrap}.packcard .file{width:auto;margin:0;padding:8px 18px}
+@media(max-width:740px){.acts{flex-direction:column}.trio button{padding:0 4px}}
+.rowph button{width:auto!important;white-space:nowrap}
+@media(max-width:740px){.ranges button:not(.all){justify-content:flex-start;padding-left:10px;font-size:clamp(.74rem,3.3vw,.88rem)!important;letter-spacing:0}}
+@media(max-height:670px){.word .bigsay{width:64px;height:64px}.word .face{gap:7px}}
+</style>
+</head>
+<body><header></header><main></main><dialog aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div><noscript>学習を始めるには、このファイルを保存して、JavaScriptが有効なブラウザで開いてください。</noscript>
+<script>
+const baseDeck = {"name":"サンプル英単語","pairs":[["improve","改善する"],["increase","増加する"],["provide","提供する"],["consider","検討する"],["require","必要とする"],["include","含む"],["expect","予期する"],["develop","開発する"],["explain","説明する"],["support","支援する"],["achieve","達成する"],["suggest","提案する"],["reduce","減らす"],["maintain","維持する"],["decide","決定する"],["receive","受け取る"],["accept","受け入れる"],["refuse","拒否する"],["discuss","話し合う"],["prepare","準備する"],["allow","許可する"],["avoid","避ける"],["compare","比較する"],["create","創り出す"],["discover","発見する"],["manage","管理する"],["offer","申し出る"],["prevent","防ぐ"],["promote","促進する"],["protect","保護する"],["realize","気づく"],["recognize","見分ける"],["recommend","推薦する"],["remain","残る"],["remove","取り除く"],["replace","取り替える"],["represent","代表する"],["return","戻る"],["save","節約する"],["select","選ぶ"],["share","共有する"],["solve","解決する"],["spend","費やす"],["succeed","成功する"],["understand","理解する"],["visit","訪れる"],["agree","同意する"],["appear","現れる"],["apply","応募する"],["arrange","手配する"],["attend","出席する"],["borrow","借りる"],["cancel","取り消す"],["check","確認する"],["choose","選択する"],["collect","集める"],["complete","完了する"],["continue","続ける"],["deliver","配達する"],["describe","描写する"],["design","設計する"],["earn","稼ぐ"],["encourage","励ます"],["enjoy","楽しむ"],["enter","入る"],["establish","設立する"],["examine","調べる"],["exchange","交換する"],["expand","拡大する"],["experience","経験する"],["fail","失敗する"],["fix","修理する"],["follow","従う"],["forget","忘れる"],["gather","集まる"],["guess","推測する"],["handle","対処する"],["happen","起こる"],["imagine","想像する"],["introduce","紹介する"],["invite","招待する"],["join","参加する"],["keep","保つ"],["learn","学ぶ"],["leave","出発する"],["lend","貸す"],["lose","失う"],["mention","言及する"],["notice","気づく"],["order","注文する"],["organize","整理する"],["perform","実行する"],["plan","計画する"],["prefer","より好む"],["promise","約束する"],["purchase","購入する"],["reach","到達する"],["remember","覚えている"],["report","報告する"],["request","依頼する"],["ability","能力"],["access","利用する権利"],["accident","事故"],["account","口座"],["activity","活動"],["address","住所"],["advantage","利点"],["advice","助言"],["advertisement","広告"],["amount","量"],["answer","答え"],["appointment","面会の約束"],["area","地域"],["article","記事"],["audience","聴衆"],["author","著者"],["balance","残高"],["benefit","恩恵"],["bill","請求書"],["branch","支店"],["budget","予算"],["building","建物"],["business","事業"],["career","職歴"],["cause","原因"],["change","変化"],["chance","機会"],["choice","選択肢"],["city","都市"],["client","顧客"],["company","会社"],["competition","競争"],["condition","状態"],["conference","会議"],["contact","連絡"],["contract","契約"],["cost","費用"],["country","国"],["course","講座"],["culture","文化"],["customer","購入客"],["date","日付"],["deadline","締め切り"],["decision","決断"],["demand","需要"],["department","部署"],["detail","詳細"],["difference","違い"],["direction","方向"],["discount","割引"],["document","書類"],["education","教育"],["effect","効果"],["effort","努力"],["employee","従業員"],["employer","雇用主"],["energy","エネルギー"],["environment","環境"],["equipment","設備"],["event","催し"],["example","例"],["expert","専門家"],["factory","工場"],["feature","特徴"],["fee","料金"],["field","分野"],["floor","階"],["food","食べ物"],["form","用紙"],["future","未来"],["goal","目標"],["government","政府"],["group","集団"],["growth","成長"],["guest","来客"],["guide","案内人"],["health","健康"],["history","歴史"],["home","家庭"],["hotel","ホテル"],["idea","考え"],["income","収入"],["industry","産業"],["information","情報"],["interest","関心"],["interview","面接"],["issue","問題点"],["job","仕事"],["knowledge","知識"],["language","言語"],["leader","指導者"],["level","水準"],["list","一覧"],["location","所在地"],["manager","管理者"],["market","市場"],["meeting","打ち合わせ"],["member","一員"],["message","伝言"],["method","方法"],["able","能力がある"],["active","活動的な"],["actual","実際の"],["additional","追加の"],["available","利用できる"],["basic","基本的な"],["beautiful","美しい"],["busy","忙しい"],["careful","注意深い"],["cheap","安い"],["clear","明確な"],["close","近い"],["common","共通の"],["convenient","便利な"],["correct","正しい"],["current","現在の"],["daily","毎日の"],["different","異なる"],["difficult","難しい"],["early","早い"],["easy","簡単な"],["effective","効果的な"],["efficient","効率の良い"],["entire","全体の"],["excellent","優秀な"],["expensive","高価な"],["famous","有名な"],["fast","速い"],["final","最終の"],["foreign","外国の"],["free","無料の"],["fresh","新鮮な"],["friendly","親しみやすい"],["full","満杯の"],["general","一般的な"],["global","世界規模の"],["great","素晴らしい"],["hard","硬い"],["healthy","健康な"],["high","高い"],["important","重要な"],["possible","可能な"],["popular","人気のある"],["large","大きい"],["late","遅い"],["local","地元の"],["long","長い"],["low","低い"],["main","主な"],["major","主要な"],["modern","現代的な"],["national","国の"],["natural","自然な"],["necessary","必要な"],["new","新しい"],["normal","通常の"],["old","古い"],["open","開いている"],["personal","個人の"],["poor","貧しい"],["private","私的な"],["professional","専門職の"],["public","公共の"],["quick","素早い"],["ready","準備ができた"],["real","本物の"],["recent","最近の"],["regular","定期的な"],["safe","安全な"],["serious","深刻な"],["short","短い"],["similar","似ている"],["simple","単純な"],["small","小さい"],["special","特別な"],["strong","強い"],["successful","成功した"],["sure","確信している"],["useful","役に立つ"],["various","さまざまな"],["actually","実際には"],["already","すでに"],["always","いつも"],["especially","特に"],["finally","ついに"],["frequently","頻繁に"],["immediately","直ちに"],["instead","代わりに"],["later","後で"],["nearly","ほぼ"],["never","一度も〜ない"],["often","しばしば"],["only","ただ〜だけ"],["probably","おそらく"],["quickly","素早く"],["recently","最近"],["sometimes","時々"],["soon","まもなく"],["together","一緒に"],["usually","たいてい"],["accommodate","収容する"],["accompany","同行する"],["accomplish","成し遂げる"],["acknowledge","認める"],["acquire","獲得する"],["adapt","適応する"],["adjust","調整する"],["admire","称賛する"],["adopt","採用する"],["affect","影響を与える"],["allocate","割り当てる"],["analyze","分析する"],["announce","発表する"],["anticipate","予想する"],["apologize","謝罪する"],["appreciate","感謝する"],["approve","承認する"],["assess","評価する"],["assign","任命する"],["assume","仮定する"],["attach","添付する"],["attract","引きつける"],["authorize","権限を与える"],["ban","禁止する"],["behave","振る舞う"],["boost","押し上げる"],["calculate","計算する"],["celebrate","祝う"],["clarify","明らかにする"],["classify","分類する"],["combine","組み合わせる"],["commit","専念する"],["communicate","意思を伝える"],["compete","競い合う"],["complain","苦情を言う"],["concentrate","集中する"],["conduct","実施する"],["confirm","確かめる"],["connect","接続する"],["conserve","保存する"],["consist","構成される"],["construct","建設する"],["consult","相談する"],["consume","消費する"],["contribute","貢献する"],["convert","変換する"],["convince","納得させる"],["cooperate","協力する"],["coordinate","取りまとめる"],["cope","うまく対処する"],["decline","減少する"],["define","定義する"],["demonstrate","実演する"],["depend","依存する"],["determine","決定する"],["differ","異なる"],["disagree","反対する"],["display","展示する"],["distribute","配布する"],["donate","寄付する"],["emphasize","強調する"],["enable","可能にする"],["encounter","遭遇する"],["engage","従事する"],["enhance","高める"],["ensure","確実にする"],["estimate","見積もる"],["evaluate","査定する"],["exceed","上回る"],["exclude","除外する"],["exhibit","展示する"],["exist","存在する"],["explore","探検する"],["express","表現する"],["extend","延長する"],["focus","焦点を合わせる"],["force","強制する"],["generate","生み出す"],["hire","雇う"],["identify","特定する"],["ignore","無視する"],["illustrate","図解する"],["implement","実行に移す"],["imply","暗示する"],["indicate","示す"],["influence","影響を及ぼす"],["inform","知らせる"],["insist","言い張る"],["install","設置する"],["intend","意図する"],["interpret","解釈する"],["invest","投資する"],["investigate","調査する"],["involve","伴う"],["justify","正当化する"],["launch","発売する"],["limit","制限する"],["manufacture","製造する"],["measure","測定する"],["negotiate","交渉する"],["obtain","手に入れる"],["operate","操作する"],["oppose","反対する"],["participate","参加する"],["permit","許可する"],["persuade","説得する"],["postpone","延期する"],["predict","予測する"],["preserve","保護する"],["process","処理する"],["produce","生産する"],["propose","提案する"],["prove","証明する"],["publish","出版する"],["pursue","追求する"],["qualify","資格を得る"],["raise","引き上げる"],["react","反応する"],["recall","思い出す"],["recover","回復する"],["refer","参照する"],["reflect","反映する"],["register","登録する"],["reject","拒絶する"],["relate","関連づける"],["release","解放する"],["rely","頼る"],["remind","思い出させる"],["renew","更新する"],["repair","修繕する"],["reserve","予約する"],["resolve","解決する"],["respond","返答する"],["retain","保持する"],["reveal","明かす"],["review","見直す"],["revise","修正する"],["seek","探し求める"],["separate","分ける"],["settle","決着させる"],["shift","移す"],["specialize","専門とする"],["specify","明記する"],["submit","提出する"],["supply","供給する"],["survive","生き延びる"],["tend","傾向がある"],["transfer","転送する"],["update","最新の状態にする"],["vary","変化する"],["achievement","業績"],["administration","管理部門"],["agreement","合意"],["alternative","代替案"],["analysis","分析"],["applicant","応募者"],["application","申請書"],["approach","取り組み方"],["approval","承認"],["aspect","側面"],["asset","資産"],["assistant","助手"],["association","協会"],["atmosphere","雰囲気"],["attitude","態度"],["authority","権限"],["award","賞"],["background","背景"],["candidate","候補者"],["capacity","収容能力"],["challenge","課題"],["characteristic","特性"],["colleague","同僚"],["commission","歩合給"],["commitment","責任を伴う約束"],["community","地域社会"],["complaint","苦情"],["conclusion","結論"],["construction","建設"],["consumer","消費者"],["contribution","貢献"],["convenience","利便性"],["corporation","法人"],["creation","創造"],["credit","信用"],["crisis","危機"],["currency","通貨"],["damage","損害"],["debt","負債"],["delivery","配達"],["description","説明"],["development","発展"],["director","取締役"],["distribution","流通"],["economy","経済"],["emergency","緊急事態"],["employment","雇用"],["entrance","入り口"],["error","誤り"],["evidence","証拠"],["exhibition","展示会"],["expense","経費"],["facility","施設"],["factor","要因"],["failure","失敗"],["feedback","反応・意見"],["finance","財政"],["function","機能"],["impact","影響"],["improvement","改善"],["insurance","保険"],["investment","投資"],["invitation","招待"],["item","品目"],["lack","不足"],["material","材料"],["opportunity","好機"],["organization","組織"],["outcome","結果"],["participant","参加者"],["payment","支払い"],["performance","実績"],["permission","許可"],["policy","方針"],["position","役職"],["price","価格"],["procedure","手順"],["product","製品"],["profit","利益"],["progress","進捗"],["proposal","提案書"],["purpose","目的"],["quality","品質"],["rate","割合"],["reason","理由"],["receipt","領収書"],["reference","参照先"],["relationship","関係"],["research","研究"],["resource","資源"],["response","返答"],["responsibility","責任"],["revenue","売上高"],["salary","給料"],["schedule","予定表"],["service","サービス"],["shipment","出荷品"],["skill","技能"],["solution","解決策"],["strategy","戦略"],["accurate","正確な"],["adequate","十分な"],["annual","毎年の"],["appropriate","適切な"],["aware","気づいている"],["capable","能力がある"],["competitive","競争力のある"],["complex","複雑な"],["confident","自信のある"],["considerable","かなりの"],["consistent","一貫した"],["critical","極めて重要な"],["cultural","文化的な"],["domestic","国内の"],["economic","経済の"],["essential","不可欠な"],["familiar","よく知っている"],["financial","財務上の"],["flexible","柔軟な"],["former","以前の"],["independent","独立した"],["individual","個々の"],["international","国際的な"],["likely","可能性が高い"],["official","公式の"],["original","独創的な"],["particular","特定の"],["permanent","永続的な"],["physical","物理的な"],["practical","実用的な"],["previous","前の"],["primary","第一の"],["reasonable","妥当な"],["reliable","信頼できる"],["responsible","責任のある"],["significant","重要な"],["specific","具体的な"],["suitable","ふさわしい"],["temporary","一時的な"],["valuable","貴重な"],["absolutely","絶対に"],["approximately","およそ"],["certainly","確かに"],["currently","現在は"],["gradually","徐々に"],["highly","非常に"],["particularly","とりわけ"],["rarely","めったに〜ない"],["regularly","定期的に"],["significantly","大幅に"]]};
+
+</script>
+<script>
+function mix(list) {
+  const a=list.slice()
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+}
+function rounds(n) {
+  return Array.from({length:Math.ceil(n/300)},(_,i)=>[i*300,Math.min(n,(i+1)*300)])
+}
+function normalize(s){return s.normalize('NFKC').replace(/[\s〜~・。]/g,'').toLowerCase()}
+function meanings(s){return s.split(/[,、，;；／/\n]/).map(x=>normalize(x.replace(/^[名動形副前]\s+/,''))).filter(Boolean)}
+function options(pairs,id) {
+  const used=new Set(meanings(pairs[id][1]))
+  const ids=[id], sample=mix(pairs.map((_,i)=>i))
+  const kind=s=>/^[名動形副前]\s/.test(s)?s[0]:/する$|[うくぐすつぬぶむる]$/.test(s)?1:/[いな]$/.test(s)?2:/[にく]$/.test(s)?3:0
+  const part=kind(pairs[id][1])
+  for(let pass=0;pass<3;pass++) {
+    for(const i of sample){
+      if(ids.includes(i))continue
+      const s=pairs[i][1], parts=meanings(s)
+      if(!pass && kind(s)!==part)continue
+      if(pass<2 && parts.some(x=>used.has(x)))continue
+      if(ids.some(j=>normalize(pairs[j][1])===normalize(s)))continue
+      ids.push(i); parts.forEach(x=>used.add(x))
+      if(ids.length===4)return mix(ids)
+    }
+  }
+  throw Error('異なる日本語訳を4つ以上用意してください。')
+}
+function parseTable(raw) {
+  const source=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trimEnd()
+  const sep=source.includes('\t')?'\t':','
+  const rows=[];let row=[],word='',quoted=false
+  for(let i=0;i<=source.length;i++){
+    let c=source[i]??'\n'
+    if(c==='"' && (quoted||!word)){
+      if(quoted && source[i+1]==='"'){word+='"';i++}else quoted=!quoted
+    }else if(!quoted&&(c===sep||c==='\n')){
+      row.push(word.trim());word=''
+      if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
+    }else word+=c
+  }
+  if(quoted)throw Error('引用符の閉じ忘れがあります。')
+  if(!rows.length||rows.length>30000)throw Error('4〜30,000行のデータを指定してください。')
+  const cols=Math.max(...rows.map(r=>r.length))
+  if(cols<2||cols>100)throw Error('英単語と日本語訳の2列をまとめてコピーしてください。')
+  const score=(idx,reg)=>rows.slice(0,100).filter(r=>reg.test(r[idx]||'')).length
+  const guess=(reg,header)=>Array.from({length:cols},(_,i)=>i).sort((a,b)=>score(b,reg)+200*header.test(rows[0][b])-score(a,reg)-200*header.test(rows[0][a]))[0]
+  return {rows,cols,en:guess(/[a-z]/i,/^(word|english|英語|英単語|単語|見出し語)$/i),ja:guess(/[ぁ-んァ-ヶ一-龠]/,/^(訳|意味|和訳|日本語訳?|訳語|meaning|japanese)$/i)}
+}
+function readPairs(rows,en,ja){
+  const map=new Map()
+  for(let i=0;i<rows.length;i++) {
+    const a=rows[i][en],b=rows[i][ja]
+    if(!a||!b||!/[a-z]/i.test(a)||!/[ぁ-んァ-ヶ一-龠]/.test(b)||!normalize(b))continue
+    if(!i&&/^(word|english|vocabulary|no\.?|英単語)$/i.test(a)&&/^(意味|日本語訳?|和訳|訳|訳語)/.test(b))continue
+    const key=a.toLowerCase().replace(/\s+/g,' ')
+    if(!map.has(key))map.set(key,[a,b])
+    else if(!map.get(key)[1].split('／').includes(b))map.get(key)[1]+='／'+b
+  }
+  return [...map.values()]
+}
+
+</script>
+<script>
+const icons={
+home:'M4 6a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z M8 21h8 M10 8l5 3-5 3z',
+book:'M12 6c-3-2-6-2.5-10-1v14c4-1.5 7-1 10 1 3-2 6-2.5 10-1V5c-4-1.5-7-1-10 1v14',
+chart:'M4 20V10m8 10V4m8 16v-7',
+gear:'M9.6 3l.6-1h3.6l.8 2.5 2 .9 2.6-1.1 2.3 3-1.4 2.2.4 2.1 2 1.6-1.1 3.6-2.7.1-1.7 1.6-.3 2.6-3.4 1.2-1.7-2-2.2-.3-2.2 1.3-3-2.2 1-2.6-.9-2-2.5-.9V10l2.5-.8.9-2-1-2.5 3-2.2 2.3 1.3z M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0',
+sliders:'M3 7h3m4 0h11M3 17h11m4 0h3 M10 7a2 2 0 11-4 0 2 2 0 014 0m8 10a2 2 0 11-4 0 2 2 0 014 0',
+shuffle:'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3.5M14 9q2-3 5-3h2m-3-3 3 3-3 3',
+target:'M21 12a9 9 0 11-18 0 9 9 0 0118 0m-4 0a5 5 0 11-10 0 5 5 0 0110 0M12 12h.01',
+tick:'M5 12l4.5 4.5L19 7',x:'M6 6l12 12M18 6L6 18',
+star:'M12 2l3.1 6.4 7 1-5.1 5 1.2 7L12 18l-6.2 3.4 1.2-7-5.1-5 7-1z',
+redo:'M3 11a9 9 0 119 10 9 9 0 01-7-3M3 4v7h7',
+caret:'M6 9l6 6 6-6',play:'M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z',
+pause:'M8 5v14M16 5v14',up:'M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 15V3M7 8l5-5 5 5',
+sound:'M4 9v6h4l5 4V5L8 9z M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12',
+search:'M17 10a7 7 0 11-14 0 7 7 0 0114 0m-2 5 6 6',
+clock:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 7v5l3 2',
+flag:'M5 22V4c5-5 9 4 15-1v11c-5 5-10-4-15 1'
+}
+const I=(name,size=21,fill=false)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='chart'?3:2}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`
+const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(act,label,cls='',attr='')=>`<button type="button" data-act="${act}" class="${cls}" ${attr}>${label}</button>`
+const ic=(act,icon,label,cls='')=>btn(act,I(icon,22,cls.includes('marked')),'icon '+cls,`aria-label="${label}" title="${label}"`)
+const num=n=>n.toLocaleString('ja-JP')
+function day(d=new Date()){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function get(key,df){try{return JSON.parse(localStorage.getItem('tempo:'+key))??df}catch{return df}}
+function put(k,v){try{localStorage.setItem('tempo:'+k,JSON.stringify(v));return true}catch{toast('保存できません。ブラウザの空き容量をご確認ください。');return false}}
+let msgTimer, lastRaw=''
+function toast(t){$('#toast').textContent=t;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('#toast').textContent='',3200)}
+const goldId='kinfre-001-1000'
+const builtIns=new Map([['base',baseDeck]])
+let pack=null
+let list=get('decks',[]), active=get('goldIntroduced',false)?get('active',goldId):goldId,deck,pairs,st,run,view='home',timer,feedback=null,filter='all',search='',page=0,table,goal=get('goal',100),pace=get('pace',430),autoWord=get('autoWord',1),autoPhrase=get('autoPhrase','miss'),speed=get('speed',1)
+function loadDeck(id){
+  active=id;deck=builtIns.get(id)??get('data'+id,null)
+  if(!deck)return loadDeck(builtIns.has(goldId)?goldId:'base')
+  pairs=deck.pairs
+  st=get('stats'+active,{range:-1,count:30,stars:[],scores:{},days:{},history:[]})
+  run=get('run'+active,null)
+  put('active',active);filter='all';search='';page=0
+}
+function ranges(){return active===goldId&&pairs.length===1000?[[0,400],[400,700],[700,900],[900,1000]]:rounds(pairs.length)}
+const level=i=>active===goldId&&pairs.length===1000?['600点 ','730点 ','860点 ','990点 '][i]:''
+const phrase=i=>active===goldId&&pack?pack.phrases[i]:null
+// ---- 音声: 1つの Audio を使い回す(iPhone は最初のタップで鳴らした要素だけ自動再生を許すため)
+const player=new Audio();let playToken=0,playUrl=''
+function stopAudio(){playToken++;player.onended=player.onerror=null;player.pause();if(window.speechSynthesis)speechSynthesis.cancel()}
+function play(items,done=()=>{}){
+ stopAudio();const token=playToken,queue=items.slice()
+ const step=()=>{
+  if(token!==playToken)return
+  const item=queue.shift();if(!item)return done()
+  const [i,kind]=item
+  if(active===goldId&&pack){
+   const [at,w,p]=pack.idx[i],from=kind==='p'?at+w:at
+   if(playUrl)URL.revokeObjectURL(playUrl)
+   playUrl=URL.createObjectURL(new Blob([new Uint8Array(pack.audio,from,kind==='p'?p:w)],{type:'audio/mpeg'}))
+   player.onended=player.onerror=step;player.src=playUrl;player.playbackRate=speed
+   player.play().catch(()=>{if(token===playToken)done()})
+  }else if(window.speechSynthesis&&kind==='w'){
+   const u=new SpeechSynthesisUtterance(pairs[i][0]);u.lang='en-US';u.rate=speed;u.onend=u.onerror=step;speechSynthesis.speak(u)
+  }else step()
+ }
+ step()
+}
+const say=(i,kind='w',cls='')=>ic('say:'+i+':'+kind,'sound',kind==='p'?'フレーズを聞く':'発音を聞く','say '+cls)
+function save(){put('stats'+active,st)}
+function saveRun(){put('run'+active,run)}
+function ids(mode){
+ if(mode==='miss')return Object.keys(st.scores).filter(i=>!st.scores[i][2]).map(Number)
+ if(mode==='star')return st.stars.slice()
+ const [a,b]=ranges()[mode]||[0,pairs.length]
+ return Array.from({length:b-a},(_,i)=>a+i)
+}
+function label(m){
+ if(m==='miss')return '間違えた単語'
+ if(m==='star')return 'お気に入り'
+ if(m==='retry')return '再チャレンジ'
+ const r=ranges()[m]
+ return r?level(m)+num(r[0]+1)+'〜'+num(r[1]):'全範囲ランダム'
+}
+const accuracy=([n,c])=>n?Math.round(c/n*100)+'%':'—'
+const header=()=>{$('header').innerHTML=`<div class="top">${btn('home','<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZD0iTTIgMTVRMCAxNCA0IDEyTDM3IDJRMzkgMiAzOCA1TDI4IDM3UTI3IDM5IDI1IDM3TDE1IDI2IDMyIDggMTEgMjNaIiBmaWxsPSIjMDA5OTdlIi8+PHBhdGggZD0iTTEyIDI1djEwbDYtNloiIGZpbGw9IiMxMzY0NTgiLz48L3N2Zz4K" alt="" width="34">Tempo','brand')}<nav>${[['home','トレーニング'],['book','単語帳'],['chart','学習記録']].map(([k,t])=>btn(k,I(k)+t,(view===k||view==='result'&&k==='home')?'current':'')).join('')}</nav>${ic('settings','gear','設定')}</div>`}
+function hero(title){return `<section class="hero"><h1>${title}</h1>${btn('decks',I('book',18)+'<span>'+esc(deck.name)+'</span><b>'+num(pairs.length)+'語</b>'+I('caret',16),'picker')}</section>`}
+function render(next=view){
+ clearTimeout(timer);stopAudio();feedback=null;view=next;document.body.classList.toggle('learning',view==='quiz');header()
+ main.innerHTML=({home,book,chart,quiz,result})[view]()
+ if(view==='book')showList()
+ if(view==='quiz')document.title='Tempo｜'+(run.answers.length+1)+' / '+run.queue.length
+ else document.title='Tempo｜英単語トレーニング'
+ if(next!=='quiz'||window.scrollY>20)window.scrollTo(0,0)
+ if(view==='quiz'&&(run.form==='listen'||autoWord&&run.form!=='ja'))play([[run.queue[run.answers.length],'w']])
+}
+const title=(icon,t)=>`<h2>${I(icon,23)}${t}</h2>`
+const opt=(a,t,on,cls='')=>btn(a,t,cls+(on?' on':''),'aria-pressed="'+on+'"')
+function home(){
+ const today=st.days[day()]||[0,0],n=ids(st.range).length,k=Math.min(st.count||n,n)
+ const rangeBtn=i=>opt('range:'+i,(i===-1?I('shuffle',20):'')+label(i)+'<i>'+I('tick',14)+'</i>',st.range===i,i===-1?'all':'')
+ return hero('英単語トレーニング')+`
+ ${run&&!run.done?`<section class="card resume"><div><strong>中断したトレーニング</strong><small>${label(run.mode)}　${run.answers.length} / ${run.queue.length}問</small></div>${btn('resume','続きから','primary')}</section>`:''}
+ ${pack?'':packCard()}<div class="layout"><section class="card setup">${title('sliders','出題設定')}
+ <h3>出題範囲</h3><div class="ranges">${rangeBtn(-1)}${ranges().map((_,i)=>rangeBtn(i)).join('')}</div>
+  <h3>出題形式</h3><div class="trio counts">${[['en','英 → 日'],['ja','日 → 英'],['listen','聞き取り']].map(([k,t])=>opt('form:'+k,t,(st.form||'en')===k)).join('')}</div>
+  <h3>出題数</h3><div class="counts">${[10,30,50,100,0].map(i=>opt('count:'+i,i?i+'問':'全問',st.count===i)).join('')}</div>
+ ${k!==st.count&&st.count?'<small>この範囲の全'+k+'語を出題します。</small>':''}
+ ${btn('start',I('play',19,true)+num(k)+'問スタート','primary start')}</section>
+ <aside><section class="card">${title('target','今日の学習')}
+ <div class="summary"><div class="ring" style="--p:${Math.min(100,today[0]/goal*100)}%"><div><strong>${num(today[0])}</strong><small>/ ${goal}問</small></div></div>
+ <div class="metrics"><div>正解数<b>${today[1]}<small> 問</small></b></div><div>正解率<b>${accuracy(today)}</b></div></div></div></section>
+ <section class="card review">${title('redo','復習')}
+ ${[['miss','x'],['star','star']].map(([m,i])=>btn('practice:'+m,`<span>${I(i,19,i==='star')}</span>${label(m)}<b>${ids(m).length} 語</b>`,'reviewbtn '+m)).join('')}</section></aside></div>`
+}
+function packCard(){return `<section class="card packcard"><div><strong>教材データがまだありません</strong><p style="margin:4px 0 0">教材ファイル(.tempo)を1回読み込むと、音声つきで使えます。</p></div><label class="file">${I('up')}教材を読み込む<input type="file" data-load="pack"></label></section>`}
+function openBox(t,html){
+ modal.innerHTML='<div class="boxhead"><h2 id="modalTitle">'+t+'</h2>'+ic('close','x','閉じる')+'</div>'+html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function settings(){
+ openBox('学習設定',`<h3>正解後の進み方</h3><div class="counts">${[[300,'速い'],[430,'標準'],[1000,'ゆっくり'],[0,'手動']].map(([i,t])=>opt('pace:'+i,t,pace===i)).join('')}</div><p>間違えたときは、正しい訳を確認してから次の問題へ進みます。</p><h3>単語の自動再生</h3><div class="counts trio" style="grid-template-columns:1fr 1fr!important">${[[1,'する'],[0,'しない']].map(([i,t])=>opt('autoWord:'+i,t,!!autoWord===!!i)).join('')}</div><h3>答えたあとのフレーズ音声</h3><div class="counts trio">${[['all','毎回'],['miss','間違えた時'],['off','なし']].map(([i,t])=>opt('autoPhrase:'+i,t,autoPhrase===i)).join('')}</div><h3>音声の速さ</h3><div class="counts">${[[.8,'ゆっくり'],[1,'標準'],[1.2,'1.2倍'],[1.4,'1.4倍']].map(([i,t])=>opt('speed:'+i,t,speed===i)).join('')}</div><h3>1日の目標</h3><div class="counts">${[30,50,100,200].map(i=>opt('goal:'+i,i+'問',goal===i)).join('')}</div><h3>キーボード操作</h3><p>1〜4 で解答、Enter で次の問題、S でお気に入り、R で音声をもう一度再生します。</p><h3>記録のバックアップ</h3><div class="cols" style="margin:0">${btn('backup','書き出す','outline')}<label class="file" style="margin:0;min-height:44px">読み込む<input type="file" data-load="backup"></label></div><p>機種変更やブラウザのデータ消去の前に書き出しておくと、元に戻せます。</p><small>単語帳と記録はこのブラウザ内に保存されます。</small>${btn('close','完了','primary start')}`)
+}
+function decks(){
+ openBox('単語帳を選択',`<div class="books">${[...Array.from(builtIns,([id,d])=>({id,name:d.name,n:d.pairs.length})),...list].map(d=>opt('deck:'+d.id,I('book')+'<span>'+esc(d.name)+'</span><b>'+num(d.n)+'語</b>'+(d.id===active?I('tick'):''),d.id===active)).join('')}</div>${btn('import',I('up')+'単語帳を取り込む','primary start')}<p>Google スプレッドシートから貼り付けるか、CSVファイルを選べます。</p>`)
+}
+function importBox(){
+ openBox('単語帳を取り込む',`<p>Google スプレッドシートから英単語と日本語訳を列ごとコピーして貼り付けてください。番号などの列があっても、次の画面で選択できます。</p><textarea id="paste" aria-label="単語データ" placeholder="apple　　 りんご&#10;orange　　オレンジ&#10;grape　　 ぶどう&#10;peach　　 桃"></textarea>
+ ${btn('parse','貼り付けた内容を確認','primary start')}<label class="file">${I('up')} CSV・TSVファイルを選ぶ<input type="file" accept=".csv,.tsv,.txt" id="upload"></label><small>異なる訳が4つ以上必要です。データはこのブラウザ内にのみ保存されます。</small><p class="error" role="alert"></p>`)
+ $('#paste').value=lastRaw;$('#upload').onchange=async e=>{
+   const f=e.target.files[0];if(!f)return
+   try{const buffer=await f.arrayBuffer();let s=new TextDecoder().decode(buffer);if(s.includes('�'))s=new TextDecoder('shift-jis').decode(buffer);preview(s,f.name.replace(/\.[^.]+$/,''))}
+   catch(err){$('.error').textContent=err.message}
+ }
+}
+function preview(raw,name='マイ単語帳'){
+ lastRaw=raw;try{table=parseTable(raw)}catch(err){$('.error').textContent=err.message;return}
+ const select=(id,t)=>`<label>${t}<select id="${id}">${Array.from({length:table.cols},(_,i)=>'<option value="'+i+'" '+(i===table[id]?'selected':'')+'>'+(i+1)+'列目　'+esc((table.rows[0][i]||'').slice(0,20))+'</option>').join('')}</select></label>`
+ openBox('取り込み内容の確認',`<label>単語帳の名前<input id="name" value="${esc(name)}" maxlength="50"></label><div class="cols">${select('en','英単語')}${select('ja','日本語訳')}</div><div id="sample"></div><small>空欄・英字や日本語のない行を除き、英単語の重複は1語にまとめます。</small>${btn('add','新しい単語帳として保存','primary start')}${btn('import','入力に戻る','sub')}<p class="error" role="alert"></p>`)
+ function update(){
+  table.pairs=readPairs(table.rows,+$('#en').value,+$('#ja').value)
+  $('#sample').innerHTML='<h3>'+num(table.pairs.length)+'語を取り込みます</h3>'+table.pairs.slice(0,4).map(([e,j])=>'<div><b>'+esc(e)+'</b><span>'+esc(j)+'</span></div>').join('')
+  const valid=new Set(table.pairs.map(a=>normalize(a[1]))).size>=4&&$('#ja').value!==$('#en').value
+  $('[data-act=add]').disabled=!valid
+  $('.error').textContent=valid?'':'列の指定と、異なる訳が4つ以上あるかを確認してください。'
+ }
+ $('#en').onchange=$('#ja').onchange=update;update()
+}
+function add(){
+ const name=$('#name').value.trim()||'マイ単語帳',id=Date.now().toString(36)
+ const next=[...list,{id,name,n:table.pairs.length}]
+ if(!put('data'+id,{name,pairs:table.pairs})||!put('decks',next)){ $('.error').textContent='保存容量が不足しています。';return }
+ list=next;lastRaw='';modal.close();loadDeck(id);render('home');toast(num(pairs.length)+'語を取り込みました')
+}
+function start(mode,src=ids(mode),limit=st.count,confirmed=false){
+ if(!src.length){toast(mode==='miss'?'間違えた単語はまだありません。':'単語の星をタップすると、ここで復習できます。');return}
+ if(run&&!run.done&&!confirmed){
+   openBox('新しく始めますか？','<p>今のセットは終了します。解答済みの学習記録は残ります。</p>'+btn('restart','新しく始める','primary start')+btn('resume','続きから解く','sub'))
+   $('[data-act=restart]').onclick=()=>{modal.close();start(mode,src,limit,true)}
+   return
+ }
+ run={mode,form:st.form||'en',queue:mix(src).slice(0,limit||src.length),answers:[],done:false}
+ advance()
+}
+function advance(){
+ clearTimeout(timer)
+ if(run.answers.length===run.queue.length){
+   run.done=true
+   st.history.unshift({date:Date.now(),mode:run.mode,n:run.queue.length,c:run.answers.filter(Boolean).length})
+   st.history=st.history.slice(0,100);save();saveRun();render('result')
+ }else{
+   run.choices=options(pairs,run.queue[run.answers.length]);saveRun();render('quiz')
+ }
+}
+const star=i=>ic('star:'+i,'star',st.stars.includes(i)?'お気に入り解除':'お気に入りに追加',st.stars.includes(i)?'marked':'')
+function definition(i){
+ const value=pairs[i][1]
+ if(active!==goldId)return esc(value)
+ return value.split('\n').map(line=>'<span class="sense">'+esc(line).replace(/^([名動形副前]) /,'<em>$1</em>')+'</span>').join('')
+}
+const wordHead=w=>`<h1 lang="en" class="${w.length>16?'long':''}">${esc(w)}</h1>`
+function phraseBox(i){const p=phrase(i);return p?`<p class="phrase"><b lang="en">${esc(p[1])}</b><span>${esc(p[0])}</span></p>`:''}
+function quiz(){
+ const i=run.answers.length,n=run.queue.length,id=run.queue[i],word=pairs[id][0]
+ return `<div class="quiz"><div class="quiztop">${btn('pause',I('pause',18)+'中断','pause')}<b>${label(run.mode)}</b>${ic('settings','gear','設定')}</div>
+ <div class="qinfo"><b>${i+1} <small>/ ${n} 問</small></b><span>${I('tick',18)}正解 ${run.answers.filter(Boolean).length}</span></div><div class="track"><div style="width:${i/n*100}%"></div></div>
+ <section class="word card"><small>No. ${id+1}</small>${run.form==='ja'?'':say(id)}${star(id)}<div class="face">${run.form==='listen'?btn('say:'+id+':w',I('sound',42),'bigsay','aria-label="もう一度聞く"')+'<p class="hint">音声を聞いて意味を選ぶ</p>':run.form==='ja'?'<div class="jaq">'+definition(id)+'</div>':wordHead(word)}</div></section>
+ <div class="choices">${run.choices.map((k,j)=>btn('answer:'+j,`<span>${j+1}</span><b class="definition"${run.form==='ja'?' lang="en"':''}>${run.form==='ja'?esc(pairs[k][0]):definition(k)}</b><i></i>`,'choice')).join('')}</div>
+ <div id="feedback" role="status">${btn('skip','わからない','sub')}</div></div>`
+}
+function answer(j){
+ if(feedback!==null||view!=='quiz')return
+ const i=run.answers.length,id=run.queue[i]
+ // Keep this question for feedback while saving the next position without stale choices.
+ const choices=run.choices,ok=choices[j]===id
+ feedback=ok
+ const today=st.days[day()]??=[0,0],s=st.scores[id]??=[0,0,0]
+ s[0]++;s[1]+=+ok;s[2]=+ok;today[0]++;today[1]+=+ok
+ run.answers.push(ok);run.choices=null
+ save(); saveRun()
+ document.querySelectorAll('.choice').forEach((b,k)=>{
+   b.disabled=true
+   const right=choices[k]===id
+   if(right||j===k){b.classList.add(right?'right':'wrong');b.querySelector('i').innerHTML=I(right?'tick':'x')}
+ })
+ $('.track div').style.width=(i+1)/run.queue.length*100+'%'
+ $('.qinfo span').innerHTML=I('tick',18)+'正解 '+run.answers.filter(Boolean).length
+ $('#feedback').innerHTML=`<strong class="${ok?'green':'red'}">${ok?'正解！':j<0?'要復習':'不正解'}</strong>`+(!ok||!pace?btn('next',i+1===run.queue.length?'結果を見る':'次の問題','primary'):'')
+ const withPhrase=!!phrase(id)&&(autoPhrase==='all'||autoPhrase==='miss'&&!ok),stay=!ok||!pace
+ if(run.form!=='en'&&(run.form||stay||withPhrase)||stay||withPhrase)$('.face').innerHTML=wordHead(pairs[id][0])+(run.form==='ja'?'<div class="ans">'+definition(id)+'</div>':'')+(stay||withPhrase?phraseBox(id):'')
+ if(stay)$('#feedback').scrollIntoView({block:'nearest'})
+ const queue=[];if(run.form==='ja'&&autoWord)queue.push([id,'w']);if(withPhrase)queue.push([id,'p'])
+ const go=()=>{if(ok&&pace&&view==='quiz'&&feedback===true&&!modal.open){clearTimeout(timer);timer=setTimeout(advance,pace)}}
+ if(queue.length)play(queue,go);else go()
+}
+function result(){
+ const n=run.queue.length,wrong=run.queue.filter((_,j)=>!run.answers[j]),c=n-wrong.length
+ return `<div class="quiz"><section class="card results">${I('flag',34)}<h1>トレーニング結果</h1><p>${label(run.mode)}</p><strong>${accuracy([n,c])}</strong><p>${n}問中 ${c}問正解</p>
+ ${wrong.length?btn('retry',I('redo')+'間違えた'+wrong.length+'問を復習','primary start'):btn('again','同じ単語でもう一度','primary start')}${btn('home','トレーニングに戻る','sub')}</section>
+ ${wrong.length?'<section class="card"><h2>間違えた単語</h2>'+wrong.map(row).join('')+'</section>':''}</div>`
+}
+function row(i){return `<div class="wordrow"><small>${i+1}</small><b lang="en">${esc(pairs[i][0])}</b><span class="definition">${definition(i)}</span><span class="acts">${say(i)}${star(i)}</span>${phrase(i)?`<div class="rowph"><b lang="en">${esc(phrase(i)[1])}</b>${esc(phrase(i)[0])} ${btn('say:'+i+':p',I('sound',15)+'フレーズ','','style="color:var(--green);font-size:.82rem;gap:4px;min-height:30px;margin-left:6px"')}</div>`:''}</div>`}
+function book(){
+ return hero('単語帳')+`<section class="card wide"><div class="rowhead"><label class="search">${I('search')}<input type="search" placeholder="英単語・日本語訳を検索" aria-label="検索" value="${esc(search)}"></label>${btn('import',I('up',18)+'取り込む','outline')}</div><div class="filters">${[['all','すべて'],['miss','間違えた単語'],['star','お気に入り']].map(([k,t])=>opt('filter:'+k,t,filter===k)).join('')}</div><div id="rows"></div></section>`
+}
+function showList(){
+ const all=ids(filter).sort((a,b)=>a-b).filter(i=>[...pairs[i],...(phrase(i)||[])].some(a=>a.toLowerCase().includes(search.trim().toLowerCase())))
+ page=Math.min(page,Math.max(0,Math.ceil(all.length/50)-1))
+ $('#rows').innerHTML='<small>'+num(all.length)+'語</small>'+all.slice(page*50,page*50+50).map(row).join('')+(all.length>50?'<div class="pages">'+btn('prev','前へ','outline',page===0?'disabled':'')+(page+1)+' / '+Math.ceil(all.length/50)+btn('more','次へ','outline',page*50+50>=all.length?'disabled':'')+'</div>':'')
+ $('.search input').oninput=e=>{search=e.target.value;page=0;showList()}
+}
+function chart(){
+ const totals=Object.values(st.days).reduce(([a,b],[n,c])=>[a+n,b+c],[0,0])
+ const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {d,n:st.days[day(d)]?.[0]||0}})
+ const max=Math.max(goal,...week.map(a=>a.n))
+ return hero('学習記録')+`<div class="layout"><section class="card">${title('chart','直近7日間の解答数')}<div class="chart">${week.map(({d,n})=>`<div><b>${n}</b><i style="height:${n/max*130+3}px"></i><small>${d.getMonth()+1}/${d.getDate()}</small></div>`).join('')}</div></section>
+ <section class="card">${title('target','累計')}<div class="metrics totals">${[['学習日数',Object.keys(st.days).length+'日'],['解答数',num(totals[0])+'問'],['正解率',accuracy(totals)],['学習した単語',num(Object.keys(st.scores).length)+'語']].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')}</div></section></div>
+ <section class="card wide">${title('clock','トレーニング履歴')}${st.history.length?st.history.map(h=>`<div class="history"><small>${new Date(h.date).toLocaleDateString('ja-JP')}</small><b>${label(h.mode)}</b><span>${h.c} / ${h.n}問</span><b>${accuracy([h.n,h.c])}</b></div>`).join(''):'<p>トレーニングを最後まで解くと、ここに結果が残ります。</p>'}</section>`
+}
+function resume(){
+ modal.close()
+ if(run.answers.length===run.queue.length)advance()
+ else if(!run.choices)advance()
+ else render('quiz')
+}
+function toggleStar(i){
+ st.stars=st.stars.includes(i)?st.stars.filter(x=>x!==i):[...st.stars,i]
+ save()
+ if(view==='book'&&filter==='star')showList()
+ else document.querySelector('[data-act="star:'+i+'"]').outerHTML=star(i)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
+ const [a,v,w]=b.dataset.act.split(':')
+ switch(a){
+ case 'home':case 'book':case 'chart':render(a);break
+ case 'range':case 'count':{const y=window.scrollY;st[a]=+v;save();render();window.scrollTo(0,y)}break
+ case 'form':{const y=window.scrollY;st.form=v;save();render();window.scrollTo(0,y)}break
+ case 'say':if(view==='quiz'&&feedback===true)break;play([[+v,w]]);break
+ case 'autoWord':autoWord=+v;put(a,autoWord);settings();break
+ case 'autoPhrase':autoPhrase=v;put(a,v);settings();break
+ case 'speed':speed=+v;put(a,speed);settings();break
+ case 'backup':backup();break
+ case 'start':start(st.range);break
+ case 'practice':start(v);break
+ case 'pause':clearTimeout(timer);if(feedback!==null&&run.answers.length===run.queue.length){advance();break}render('home');break
+ case 'resume':resume();break
+ case 'answer':answer(+v);break
+ case 'skip':answer(-1);break
+ case 'next':advance();break
+ case 'retry':start('retry',run.queue.filter((_,j)=>!run.answers[j]),0);break
+ case 'again':start(run.mode,run.queue,0);break
+ case 'star':toggleStar(+v);break
+ case 'decks':decks();break
+ case 'deck':modal.close();loadDeck(v);render();break
+ case 'import':importBox();break
+ case 'parse':preview($('#paste').value);break
+ case 'add':add();break
+ case 'close':modal.close();break
+ case 'settings':clearTimeout(timer);stopAudio();settings();break
+ case 'pace':pace=+v;put(a,pace);settings();break
+ case 'goal':goal=+v;put(a,goal);settings();break
+ case 'filter':filter=v;page=0;render();break
+ case 'prev':case 'more':page+=a==='prev'?-1:1;showList();$('.wide').scrollIntoView();break
+ }
+})
+modal.onclose=()=>{
+ if(view==='quiz'&&feedback===true){
+   if(pace)timer=setTimeout(advance,pace)
+   else if(!$('#feedback button'))$('#feedback').innerHTML+=btn('next','次へ','primary')
+ }
+ if(view==='home')render()
+}
+document.addEventListener('keydown',e=>{
+ if(view!=='quiz'||modal.open||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+ if(/^[1-4]$/.test(e.key))answer(+e.key-1)
+ if(e.key==='Enter'&&feedback!==null){e.preventDefault();advance()}
+ if(e.key.toLowerCase()==='r'&&feedback!==true&&(run.form!=='ja'||feedback!==null))play([[run.queue[run.answers.length-(feedback!==null?1:0)],'w']])
+ if(e.key.toLowerCase()==='s')toggleStar(run.queue[run.answers.length-(feedback!==null?1:0)])
+})
+// ---- 教材ファイル: [4バイトの長さ][JSON][mp3をつないだもの]
+function readPack(buffer){
+ const n=new DataView(buffer).getUint32(0,true);if(n<2||n>buffer.byteLength-4)throw Error('教材ファイルではないようです。')
+ let info;try{info=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,n)))}catch{throw Error('教材ファイルではないようです。')}
+ if(info.v!==1||!info.deck||info.idx.length!==info.deck.pairs.length)throw Error('教材ファイルの形式が違います。')
+ return {...info,audio:buffer.slice(4+n)}
+}
+function usePack(p){pack=p;builtIns.delete('base');const b=new Map([[goldId,p.deck],['base',baseDeck]]);b.forEach((v,k)=>builtIns.set(k,v))}
+function db(mode,work){return new Promise((ok,ng)=>{
+ const r=indexedDB.open('tempo-pack',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onerror=()=>ng(r.error)
+ r.onsuccess=()=>{const t=r.result.transaction('files',mode),q=work(t.objectStore('files'));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=t.onabort=()=>ng(t.error)}
+})}
+async function backup(){
+ const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('tempo:'))data[k]=localStorage.getItem(k)}
+ const file=new File([JSON.stringify({tempoBackup:1,data})],'tempo-記録-'+day()+'.json',{type:'application/json'})
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/.test(navigator.userAgent))return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+document.addEventListener('change',async e=>{
+ const kind=e.target.dataset&&e.target.dataset.load,f=kind&&e.target.files[0];if(!f)return
+ try{
+  if(kind==='pack'){
+   const buffer=await f.arrayBuffer();usePack(readPack(buffer))
+   await db('readwrite',s=>s.put(buffer,'pack'));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()
+   loadDeck(goldId);put('goldIntroduced',true);render('home');toast('教材を保存しました。通信なしで使えます。')
+  }else{
+   const b=JSON.parse(await f.text());if(b.tempoBackup!==1)throw Error('記録のファイルではないようです。')
+   Object.entries(b.data).forEach(([k,v])=>{if(k.startsWith('tempo:')&&typeof v==='string')localStorage.setItem(k,v)});location.reload()
+  }
+ }catch(err){toast(err instanceof SyntaxError?'読み込めないファイルです。':err.message||'保存できませんでした。')}
+})
+async function boot(){
+ const el=document.getElementById('pack')
+ try{
+  if(el){const t=atob(el.textContent.trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);el.remove();usePack(readPack(u.buffer))}
+  else{const b=await db('readonly',s=>s.get('pack'));if(b)usePack(readPack(b))}
+ }catch(err){console.error(err)}
+ loadDeck(active);render();if(active===goldId)put('goldIntroduced',true)
+}
+boot()
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{})
+
+</script>
+</body></html>
